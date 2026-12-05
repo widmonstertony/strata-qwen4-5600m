@@ -33,6 +33,7 @@ The build uses `Q4LITE_HIP=ON`, `Q4LITE_HIP_ARCH=gfx1011`, and vendored Zstandar
 ## Local results and limits
 
 - The upstream `q4_moe_test` fixture passed on the 5600M with zero failures. Both ordinary Chinese generation and MTP ran on the full Compact model and PLE table.
+- The published ZIP was extracted and smoke-tested on Windows build 26300.10075 with AMD driver `30.0.13045.22003`. The dependency script also extracted and verified the three runtime DLLs from the official AMD wheel in an empty directory.
 - On battery, six 128-token runs with a 4.0 GiB expert cache measured 10.50, 10.64, 10.56, 10.88, 10.93, and 10.99 tokens/s; a later check measured 10.98. With 4.5 GiB, three equivalent runs measured 10.91, 10.88, and 10.69 tokens/s.
 - A fixed-length MTP comparison produced identical token sequences in the tested cases. MTP was workload-dependent and could be slightly slower. An earlier uninstrumented run dropped to 1.73 tokens/s and the cause was not reproduced.
 - These are local measurements on one machine, not the upstream standard benchmark. Long context, vision, different drivers, other `gfx1011` cards, and stock Boot Camp drivers are unverified. A separate telemetry helper, system logs, model weights, and AMD runtime DLLs are outside this release.
