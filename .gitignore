@@ -1,0 +1,10 @@
+/upstream/
+/bin/
+/build/
+/models/
+/runtime-tmp/
+/dist/
+/.venv/
+__pycache__/
+*.partial
+*.log
